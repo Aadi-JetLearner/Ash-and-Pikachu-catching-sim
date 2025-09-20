@@ -1,0 +1,35 @@
+import pgzrun
+import random
+Score = 0
+
+WIDTH = 500
+HEIGHT = 500
+Pika = Actor("pika_resized")
+Pika.pos = 200,200
+Ash = Actor("ash_resized")
+x = random.randint(10,350)
+y = random.randint(10,400)
+Pika.pos = x,y
+def draw():
+    screen.blit("night_resized", (0,0))
+    Ash.draw()
+    Pika.draw()
+    screen.draw.text("Score = " + str(Score), center = (40,20) )
+def update():
+    if keyboard.left:
+        Ash.x = Ash.x - 10
+    elif keyboard.right:
+        Ash.x = Ash.x + 10
+    elif keyboard.up:
+        Ash.y = Ash.y - 10
+    elif keyboard.down:
+        Ash. y = Ash.y + 10
+    if Ash.colliderect(Pika):
+        global Score
+        Score = Score + 10
+        Pika.y = random.randint(20,480)
+        Pika.x = random.randint(20,480)
+
+
+
+pgzrun.go()
